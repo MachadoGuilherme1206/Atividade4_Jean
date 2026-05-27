@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar — Mercado Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="auth-bg">
+      <div class="auth-card fade-up">
+        <div class="auth-logo">
+          <h1>🛒 Mercado</h1>
+          <p>Sua lista de compras inteligente</p>
+        </div>
+
+        {% if erro %}
+        <div class="alert alert-danger">{{ erro }}</div>
+        {% endif %}
+
+        <form method="POST">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              name="email"
+              class="form-control"
+              placeholder="seu@email.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Senha</label>
+            <input
+              type="password"
+              name="senha"
+              class="form-control"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg btn-block"
+            style="margin-top: 0.5rem"
+          >
+            Entrar
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Não possui conta?
+          <a href="/cadastro">Cadastrar-se</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

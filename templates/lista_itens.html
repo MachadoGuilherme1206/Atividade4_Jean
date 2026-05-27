@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ lista.nome }} — Mercado Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="/index">
+        <span class="leaf">🛒</span> Mercado
+    </a>
+    <div class="navbar-spacer"></div>
+    <div class="navbar-actions">
+        <a href="/listas" class="btn btn-ghost">← Minhas Listas</a>
+        <a href="/logout" class="btn btn-danger">Sair</a>
+        <div class="avatar" title="{{ usuario }}">{{ usuario[0] | upper }}</div>
+    </div>
+</nav>
+
+<div class="page-container">
+
+    <div class="list-detail-header fade-up">
+        <h2>📋 {{ lista.nome }}</h2>
+        <p>{{ itens | length }} item(s) nesta lista</p>
+    </div>
+
+    {% if itens %}
+        {% for item in itens %}
+        <div class="list-item-row fade-up">
+            <img
+                src="{{ item.imagem if item.imagem else 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&q=80' }}"
+                class="list-item-row__img"
+                alt="{{ item.nome }}"
+                onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&q=80'"
+            >
+
+            <div class="list-item-row__info">
+                <div class="list-item-row__name">{{ item.nome }}</div>
+            </div>
+
+            <div class="list-item-row__qty">
+                × {{ item.quantidade }}
+            </div>
+
+            <div class="list-item-row__price">
+                R$ {{ "%.2f"|format(item.preco * item.quantidade) }}
+            </div>
+
+            <a
+                href="/remover_item/{{ lista.id }}/{{ item.lista_item_id }}"
+                class="btn btn-icon btn-outline-danger"
+                title="Remover item"
+                onclick="return confirm('Remover {{ item.nome }} da lista?')"
+            >✕</a>
+
+        </div>
+        {% endfor %}
+
+        <div class="list-total fade-up">
+            <span>Total estimado</span>
+            <strong>
+                R$ {{ "%.2f"|format(itens | sum(attribute='subtotal')) }}
+            </strong>
+        </div>
+
+    {% else %}
+    <div class="empty-state fade-up">
+        <div class="empty-state__icon">🛒</div>
+        <p>Sua lista está vazia.</p>
+        <a href="/index" class="btn btn-primary" style="margin-top: 1rem;">Adicionar Produtos</a>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

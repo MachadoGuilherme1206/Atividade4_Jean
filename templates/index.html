@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produtos — Mercado Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a class="navbar-brand" href="/index">
+        <span class="leaf">🛒</span> Mercado
+      </a>
+      <div class="navbar-spacer"></div>
+      <div class="navbar-actions">
+        <a href="/listas" class="btn btn-ghost">📋 Minhas Listas</a>
+        <a href="/logout" class="btn btn-danger">Sair</a>
+        <div class="avatar" title="{{ usuario }}">{{ usuario[0] | upper }}</div>
+      </div>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <div class="page-container">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Produtos</h2>
+          <p class="page-subtitle">
+            {{ produtos | length }} item(s) disponível(is)
+          </p>
+        </div>
+      </div>
+
+      <!-- FILTROS POR CATEGORIA -->
+      <div class="filter-bar">
+        <a href="/index" class="filter-chip active">Todos</a>
+        {% set categorias_vistas = [] %} {% for produto in produtos %} {% if
+        produto.categoria not in categorias_vistas %}
+        <a href="/index?categoria={{ produto.categoria }}" class="filter-chip">
+          {{ produto.categoria }}
+        </a>
+        {% if categorias_vistas.append(produto.categoria) %}{% endif %} {% endif
+        %} {% endfor %}
+      </div>
+
+      <!-- GRID DE PRODUTOS -->
+      <div class="product-grid">
+        {% for produto in produtos %}
+        <div class="product-card fade-up">
+          <img
+            src="{{ produto.imagem if produto.imagem else 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80' }}"
+            class="product-card__img"
+            alt="{{ produto.nome }}"
+            onerror="
+              this.src =
+                'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80'
+            "
+          />
+
+          <div class="product-card__body">
+            <div class="product-card__category">{{ produto.categoria }}</div>
+
+            <div class="product-card__name">{{ produto.nome }}</div>
+
+            <div class="product-card__price">
+              <span>R$</span>{{ "%.2f"|format(produto.preco) }}
+            </div>
+
+            {% if listas %}
+            <form
+              action="/adicionar_item"
+              method="POST"
+              class="add-to-list-form"
+              style="display: flex; flex-direction: column; gap: 0.5rem"
+            >
+              <input type="hidden" name="item_id" value="{{ produto.id }}" />
+
+              <select name="lista_id" required style="width: 100%">
+                <option value="" disabled selected>Selecionar lista...</option>
+                {% for lista in listas %}
+                <option value="{{ lista.id }}">{{ lista.nome }}</option>
+                {% endfor %}
+              </select>
+
+              <div style="display: flex; gap: 0.5rem; width: 100%">
+                <input
+                  type="number"
+                  name="quantidade"
+                  value="1"
+                  min="1"
+                  required
+                  class="form-control"
+                  style="
+                    width: 65px;
+                    padding: 0.25rem;
+                    text-align: center;
+                    height: auto;
+                  "
+                  title="Quantidade"
+                />
+                <button
+                  type="submit"
+                  class="btn-add"
+                  style="flex: 1; margin: 0"
+                >
+                  + Adicionar
+                </button>
+              </div>
+            </form>
+            {% else %}
+            <a
+              href="/listas"
+              class="btn btn-outline btn-block"
+              style="font-size: 0.85rem"
+            >
+              Criar lista primeiro
+            </a>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if not produtos %}
+      <div class="empty-state">
+        <div class="empty-state__icon">🏪</div>
+        <p>Nenhum produto cadastrado ainda.</p>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

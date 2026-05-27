@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minhas Listas — Mercado Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a class="navbar-brand" href="/index">
+        <span class="leaf">🛒</span> Mercado
+      </a>
+      <div class="navbar-spacer"></div>
+      <div class="navbar-actions">
+        <a href="/index" class="btn btn-ghost">🏪 Produtos</a>
+        <a href="/logout" class="btn btn-danger">Sair</a>
+        <div class="avatar" title="{{ usuario }}">{{ usuario[0] | upper }}</div>
+      </div>
+    </nav>
+
+    <!-- CONTEÚDO -->
+    <div class="page-container">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Minhas Listas</h2>
+          <p class="page-subtitle">Organize suas compras em listas</p>
+        </div>
+      </div>
+
+      <!-- CRIAR NOVA LISTA -->
+      <div class="lists-create-bar fade-up">
+        <label>Nova lista de compras</label>
+        <form action="/criar_lista" method="POST" class="form-row">
+          <input
+            type="text"
+            name="nome"
+            class="form-control"
+            placeholder="Ex: Churrasco do fim de semana"
+            required
+          />
+          <button type="submit" class="btn btn-primary" style="flex-shrink: 0">
+            + Criar
+          </button>
+        </form>
+      </div>
+
+      <!-- LISTAS -->
+      {% if listas %} {% for lista in listas %}
+      <div class="list-card fade-up">
+        <div class="list-card__icon">📋</div>
+
+        <div class="list-card__info">
+          <div class="list-card__name">{{ lista.nome }}</div>
+          <div class="list-card__meta">Toque para ver os itens</div>
+        </div>
+
+        <div class="list-card__actions">
+          <a href="/lista_itens/{{ lista.id }}" class="btn btn-outline btn-sm">
+            Ver
+          </a>
+          <a
+            href="/atualizar_lista/{{ lista.id }}"
+            class="btn btn-sm"
+            style="
+              background: var(--stone-100);
+              color: var(--stone-700);
+              border: 1.5px solid var(--stone-300);
+            "
+          >
+            ✏️
+          </a>
+          <a
+            href="/deletar_lista/{{ lista.id }}"
+            class="btn btn-outline-danger btn-sm"
+            onclick="return confirm('Deletar a lista \'{{ lista.nome }}\'?')"
+          >
+            🗑
+          </a>
+        </div>
+      </div>
+      {% endfor %} {% else %}
+      <div class="empty-state fade-up">
+        <div class="empty-state__icon">📋</div>
+        <p>Você ainda não tem nenhuma lista.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem">
+          Crie sua primeira lista acima!
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

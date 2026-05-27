@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar Lista — Mercado Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navbar-brand" href="/index">
+        <span class="leaf">🛒</span> Mercado
+      </a>
+      <div class="navbar-spacer"></div>
+      <div class="navbar-actions">
+        <a href="/listas" class="btn btn-ghost">← Voltar</a>
+        <a href="/logout" class="btn btn-danger">Sair</a>
+      </div>
+    </nav>
+
+    <div class="page-container">
+      <div class="update-card fade-up">
+        <h2>✏️ Renomear Lista</h2>
+
+        <form method="POST">
+          <div class="form-group">
+            <label class="form-label">Nome da lista</label>
+            <input
+              type="text"
+              name="nome"
+              class="form-control"
+              value="{{ lista.nome }}"
+              placeholder="Nome da lista"
+              required
+              autofocus
+            />
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem">
+            <button type="submit" class="btn btn-primary btn-lg" style="flex: 1">
+              Salvar nome
+            </button>
+            <a href="/listas" class="btn btn-lg" style="background: var(--stone-100); color: var(--stone-700)">
+              Cancelar
+            </a>
+          </div>
+        </form>
+
+        <hr style="margin: 2.5rem 0; border: 0; border-top: 1px solid var(--stone-200);" />
+
+        <h3>🛒 Produtos nesta lista</h3>
+        <p style="color: var(--stone-500); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Gerencie as quantidades ou remova itens abaixo:
+        </p>
+
+        {% if itens %}
+          {% for item in itens %}
+          <div class="list-item-row fade-up" style="margin-bottom: 1rem;">
+              <img
+                  src="{{ item.imagem if item.imagem else 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&q=80' }}"
+                  class="list-item-row__img"
+                  alt="{{ item.nome }}"
+                  onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=100&q=80'"
+              >
+
+              <div class="list-item-row__info" style="flex: 1;">
+                  <div class="list-item-row__name">{{ item.nome }}</div>
+                  <div class="list-item-row__cat">{{ item.categoria }}</div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-right: 1.5rem;">
+                  <form action="/atualizar_quantidade_item/{{ lista.id }}/{{ item.lista_item_id }}" method="POST">
+                      <input type="hidden" name="quantidade_atual" value="{{ item.quantidade }}">
+                      <input type="hidden" name="acao" value="diminuir">
+                      <button type="submit" class="btn btn-sm" style="padding: 0.25rem 0.6rem;">-</button>
+                  </form>
+
+                  <span style="font-weight: bold; min-width: 1.5rem; text-align: center;">{{ item.quantidade }}</span>
+
+                  <form action="/atualizar_quantidade_item/{{ lista.id }}/{{ item.lista_item_id }}" method="POST">
+                      <input type="hidden" name="quantidade_atual" value="{{ item.quantidade }}">
+                      <input type="hidden" name="acao" value="aumentar">
+                      <button type="submit" class="btn btn-sm" style="padding: 0.25rem 0.6rem;">+</button>
+                  </form>
+              </div>
+
+              <form action="/atualizar_quantidade_item/{{ lista.id }}/{{ item.lista_item_id }}" method="POST" onsubmit="return confirm('Remover {{ item.nome }} desta lista?')">
+                  <input type="hidden" name="acao" value="deletar">
+                  <button type="submit" class="btn btn-outline-danger btn-sm" style="padding: 0.25rem 0.5rem;">🗑</button>
+              </form>
+          </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty-state" style="padding: 1.5rem;">
+              <p>Nenhum produto adicionado a esta lista.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
