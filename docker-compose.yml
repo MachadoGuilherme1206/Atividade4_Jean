@@ -9,4 +9,29 @@ services:
     env_file:
       - .env
 
+    depends_on:
+      - mysql
+
     restart: unless-stopped
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_db
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: supermercado
+      MYSQL_USER: gui
+      MYSQL_PASSWORD: senha123
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/script.sql:/docker-entrypoint-initdb.d/script.sql
+
+volumes:
+  mysql_data:
